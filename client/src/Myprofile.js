@@ -46,7 +46,7 @@ const Myprofile = () => {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/myprofile", {
+                const response = await axios.get(`${process.env.REACT_APP_API_URL}/myprofile`, {
                     headers: {
                         'x-token': token
                     }

@@ -131,8 +131,10 @@ const Login = () => {
         setLoading(true);
 
         try {
-            const response = await axios.post("http://localhost:5000/login", formData);
-            setToken(response.data.token);
+            const response = await axios.post(
+                `${process.env.REACT_APP_API_URL}/login`, 
+                formData
+                ); setToken(response.data.token);
         } catch (error) {
             alert(error.response?.data || 'Login failed');
             setErrors({ 

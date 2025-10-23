@@ -144,7 +144,7 @@ const Register = () => {
         setSuccess('');
 
         try {
-            const response = await axios.post("http://localhost:5000/register", data);
+            const response = await axios.post(`${process.env.REACT_APP_API_URL}/register`, data);
             setSuccess('Registration successful!');
             alert(response.data);
             // Reset form
